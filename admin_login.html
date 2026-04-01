@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - {{ school_name }}</title>
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(14, 165, 233, 0.25), transparent 22%),
+                radial-gradient(circle at bottom right, rgba(34, 197, 94, 0.18), transparent 20%),
+                linear-gradient(135deg, #0b1120 0%, #172f4b 48%, #1e3a6b 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(148, 163, 184, 0.45);
+            border-radius: 22px;
+            box-shadow: 0 18px 45px rgba(8, 18, 38, 0.36);
+            backdrop-filter: blur(8px);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            color: #e2e8f0;
+        }
+
+        .logo-section {
+            margin-bottom: 30px;
+        }
+
+        .logo-section img {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 15px;
+        }
+
+        .logo-section h1 {
+            color: #f1f5f9;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .logo-section p {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            color: #e2e8f0;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #475569;
+            border-radius: 12px;
+            font-size: 1rem;
+            background: rgba(30, 41, 59, 0.8);
+            color: #f8fafc;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .login-btn {
+            padding: 14px 24px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .login-btn:active {
+            transform: scale(0.98);
+        }
+
+        .message {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+
+        .message.error {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+
+        .message.success {
+            background: #f0fdf4;
+            color: #16a34a;
+            border: 1px solid #bbf7d0;
+        }
+
+        .back-link {
+            margin-top: 20px;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .back-link:hover {
+            color: #f8fafc;
+        }
+
+        .admin-dashboard {
+            display: none;
+            margin-top: 40px;
+            text-align: left;
+        }
+
+        .admin-dashboard.show {
+            display: block;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .admin-stat {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .admin-stat strong {
+            display: block;
+            font-size: 2rem;
+            color: #f8fafc;
+            margin-bottom: 5px;
+        }
+
+        .admin-stat span {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+
+        .admin-section {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .admin-section h3 {
+            color: #f8fafc;
+            margin-bottom: 16px;
+            font-size: 1.2rem;
+        }
+
+        .admin-section p {
+            color: #cbd5e1;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .admin-form {
+            display: grid;
+            gap: 16px;
+        }
+
+        .admin-form input,
+        .admin-form select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            background: rgba(15, 23, 42, 0.8);
+            color: #f8fafc;
+            font-size: 0.95rem;
+        }
+
+        .admin-form input:focus,
+        .admin-form select:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .admin-btn {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .admin-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .secondary-btn {
+            padding: 12px 20px;
+            background: rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+            border: 1px solid #3b82f6;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.2s;
+        }
+
+        .secondary-btn:hover {
+            background: rgba(59, 130, 246, 0.3);
+        }
+
+        .admin-toolbar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .admin-hint {
+            margin-top: 12px;
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo-section">
+            <img src="{{ school_logo }}" alt="{{ school_name }} logo">
+            <h1>{{ school_name }}</h1>
+            <p>Admin Dashboard Access</p>
+        </div>
+
+        <form id="adminLoginForm" class="login-form">
+            <div class="form-group">
+                <label for="admin_code">Admin Code</label>
+                <input type="password" id="admin_code" name="admin_code" placeholder="Enter admin code" required>
+            </div>
+            <button type="submit" class="login-btn">Login to Dashboard</button>
+        </form>
+
+        <div id="message" class="message"></div>
+
+        <div id="adminDashboard" class="admin-dashboard">
+            <div class="admin-stats">
+                <div class="admin-stat">
+                    <strong id="adminTurnout">0</strong>
+                    <span>Votes recorded</span>
+                </div>
+                <div class="admin-stat">
+                    <strong id="adminPositions">0</strong>
+                    <span>Positions monitored</span>
+                </div>
+                <div class="admin-stat">
+                    <strong id="adminStatus">Logged In</strong>
+                    <span>Dashboard access</span>
+                </div>
+            </div>
+
+            <div class="admin-toolbar">
+                <a href="/admin/export-results" class="secondary-btn" id="downloadResultsBtn">Download Results JSON</a>
+                <button type="button" class="secondary-btn" id="adminLogoutBtn">Logout</button>
+            </div>
+
+            <div class="admin-section">
+                <h3>Update Candidate Photo</h3>
+                <p>Choose a candidate and upload an image file or paste a direct photo URL.</p>
+                <form id="photoUploadForm" class="admin-form" enctype="multipart/form-data">
+                    <select name="candidate_id" required>
+                        <option value="">Select candidate</option>
+                        {% for position in positions %}
+                            {% for candidate in position.candidates %}
+                            <option value="{{ candidate.id }}">{{ position.title }} — {{ candidate.name }}</option>
+                            {% endfor %}
+                        {% endfor %}
+                    </select>
+                    <input type="url" name="photo_url" placeholder="Paste photo URL (optional)">
+                    <input type="file" name="photo" accept="image/png,image/jpeg,image/jpg,image/gif,image/webp">
+                    <button type="submit" class="admin-btn">Save Photo</button>
+                </form>
+                <p class="admin-hint">Use either a direct image URL or upload a file from this computer.</p>
+                <div id="photoMessage" class="message"></div>
+            </div>
+
+            <div class="admin-section">
+                <h3>Clear Election Results</h3>
+                <p>This action removes all saved votes and voter records from the current election while keeping the candidate list.</p>
+                <form id="adminClearForm" class="admin-form">
+                    <input type="password" id="admin_code_clear" name="admin_code" placeholder="Optional safety code">
+                    <button type="submit" class="admin-btn">Clear Results</button>
+                </form>
+            </div>
+        </div>
+
+        <a href="/" class="back-link">← Back to Voting Portal</a>
+    </div>
+
+    <script>
+        const form = document.getElementById('adminLoginForm');
+        const messageBox = document.getElementById('message');
+        const adminDashboard = document.getElementById('adminDashboard');
+        const adminTurnout = document.getElementById('adminTurnout');
+        const adminPositions = document.getElementById('adminPositions');
+        const adminStatus = document.getElementById('adminStatus');
+        const photoUploadForm = document.getElementById('photoUploadForm');
+        const photoMessageBox = document.getElementById('photoMessage');
+        const adminClearForm = document.getElementById('adminClearForm');
+        const adminLogoutBtn = document.getElementById('adminLogoutBtn');
+
+        function showMessage(text, type) {
+            if (!text) {
+                messageBox.textContent = '';
+                messageBox.className = 'message';
+                return;
+            }
+            messageBox.textContent = text;
+            messageBox.className = `message ${type}`;
+        }
+
+        function showPhotoMessage(text, type) {
+            if (!text) {
+                photoMessageBox.textContent = '';
+                photoMessageBox.className = 'message';
+                return;
+            }
+            photoMessageBox.textContent = text;
+            photoMessageBox.className = `message ${type}`;
+        }
+
+        function setAdminState(isLoggedIn) {
+            if (isLoggedIn) {
+                adminDashboard.classList.add('show');
+                adminStatus.textContent = 'Logged In';
+                loadAdminData();
+            } else {
+                adminDashboard.classList.remove('show');
+                adminStatus.textContent = 'Logged Out';
+            }
+        }
+
+        async function loadAdminData() {
+            try {
+                const response = await fetch('/api/results');
+                const data = await response.json();
+                adminTurnout.textContent = data.turnout;
+                adminPositions.textContent = data.positions.length;
+            } catch (error) {
+                console.error('Unable to load admin data:', error);
+            }
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(form);
+            const adminCode = formData.get('admin_code');
+
+            try {
+                const response = await fetch('/admin/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ admin_code: adminCode }),
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showMessage(data.message, 'success');
+                    setAdminState(true);
+                    form.reset();
+                } else {
+                    showMessage(data.error, 'error');
+                }
+            } catch (error) {
+                showMessage('Network error. Please try again.', 'error');
+            }
+        });
+
+        adminLogoutBtn.addEventListener('click', async () => {
+            try {
+                const response = await fetch('/admin/logout', { method: 'POST' });
+                const data = await response.json();
+                setAdminState(false);
+                showMessage(data.message || 'Admin logged out.', 'success');
+            } catch (error) {
+                showMessage('Unable to logout.', 'error');
+            }
+        });
+
+        photoUploadForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const formData = new FormData(photoUploadForm);
+
+            try {
+                const response = await fetch('/admin/candidate-photo', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    showPhotoMessage(data.error || 'Unable to save the photo.', 'error');
+                    return;
+                }
+
+                showPhotoMessage(`${data.message} Refreshing view...`, 'success');
+                setTimeout(() => window.location.reload(), 800);
+            } catch (error) {
+                showPhotoMessage('Network error. Please try again.', 'error');
+            }
+        });
+
+        adminClearForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const payload = Object.fromEntries(new FormData(adminClearForm).entries());
+
+            try {
+                const response = await fetch('/admin/clear-results', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    showMessage(data.error || 'Unable to clear results.', 'error');
+                    return;
+                }
+
+                showMessage(data.message, 'success');
+                adminTurnout.textContent = data.turnout;
+                adminClearForm.reset();
+            } catch (error) {
+                showMessage('Network error. Please try again.', 'error');
+            }
+        });
+
+        // Check if already logged in
+        window.addEventListener('load', async () => {
+            try {
+                const response = await fetch('/admin/status');
+                if (response.ok) {
+                    setAdminState(true);
+                }
+            } catch (error) {
+                // Not logged in
+            }
+        });
+    </script>
+</body>
+</html>

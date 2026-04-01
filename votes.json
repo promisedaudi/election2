@@ -1,0 +1,74 @@
+{
+  "voters": {
+    "ADM2323": {
+      "student_name": "john",
+      "choices": {
+        "president": "brian_o",
+        "vice_president": "kevin_k",
+        "secretary": "mark_t",
+        "treasurer": "mercy_p",
+        "sports_games": "peter_m",
+        "discipline": "joshua_l",
+        "academic_ministry": "grace_n"
+      }
+    },
+    "ADM111": {
+      "student_name": "john",
+      "choices": {
+        "president": "esther_w",
+        "vice_president": "lilian_a",
+        "secretary": "mark_t",
+        "treasurer": "dan_k",
+        "sports_games": "joan_s",
+        "discipline": "ann_k",
+        "academic_ministry": "grace_n"
+      }
+    },
+    "67890": {
+      "student_name": "hipo",
+      "choices": {
+        "president": "brian_o",
+        "vice_president": "kevin_k",
+        "secretary": "mark_t",
+        "treasurer": "dan_k",
+        "sports_games": "joan_s",
+        "discipline": "ann_k",
+        "academic_ministry": "grace_n"
+      }
+    }
+  },
+  "results": {
+    "president": {
+      "esther_w": 1,
+      "brian_o": 2,
+      "faith_m": 0
+    },
+    "vice_president": {
+      "kevin_k": 2,
+      "lilian_a": 1
+    },
+    "secretary": {
+      "mark_t": 3,
+      "sarah_n": 0
+    },
+    "treasurer": {
+      "dan_k": 2,
+      "mercy_p": 1
+    },
+    "sports_games": {
+      "joan_s": 2,
+      "peter_m": 1
+    },
+    "discipline": {
+      "ann_k": 2,
+      "joshua_l": 1
+    },
+    "academic_ministry": {
+      "grace_n": 3,
+      "samuel_r": 0
+    }
+  },
+  "candidate_photos": {
+    "esther_w": "https://picsum.photos/seed/esther/200"
+  }
+}
